@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buku Aqidah Dasar Jilid II – Memahami Keimanan | Yayasan Darul Muttaqien Talang Pangeran</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter, & Amiri (Arab) -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --navy: #0f172a;
+            --teal: #0f766e;
+            --teal-dark: #115e59;
+            --gold: #d97706;
+            --gold-light: #fcd34d;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+        .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-arab {
+            font-family: 'Amiri', 'Traditional Arabic', serif;
+            direction: rtl;
+            line-height: 1.95;
+        }
+
+        /* =========================================================
+           STYLING VERSI CETAK (A4 LANDSCAPE, 2 KOLOM PADAT)
+           ========================================================= */
+        .print-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            padding: 24px 12px 60px;
+        }
+        .book-page {
+            width: 277mm;
+            height: 190mm;
+            background: #ffffff;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            page-break-after: always;
+            break-after: page;
+        }
+        .book-page:last-child {
+            page-break-after: auto;
+            break-after: auto;
+        }
+
+        /* Kontainer aliran 2 kolom berkelanjutan (hemat ruang) */
+        .print-flow-sheet {
+            width: 277mm;
+            background: #ffffff;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+            border-radius: 6px;
+            padding: 8mm 10mm 10mm;
+            box-sizing: border-box;
+            column-count: 2;
+            column-gap: 9mm;
+            column-rule: 0.75pt solid #cbd5e1;
+            font-size: 8.8pt;
+            line-height: 1.35;
+            color: #1e293b;
+        }
+
+        .print-section-banner {
+            column-span: all;
+            background: linear-gradient(90deg, #0f172a, #0f766e);
+            color: #fef3c7;
+            padding: 3.5px 10px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 9.8pt;
+            letter-spacing: 0.02em;
+            margin: 8px 0 6px;
+            border-radius: 4px;
+            border-left: 4px solid #d97706;
+            break-after: avoid;
+            page-break-after: avoid;
+        }
+        .print-bab-box {
+            margin-bottom: 9px;
+            padding-bottom: 6px;
+            border-bottom: 0.75pt dashed #cbd5e1;
+            font-size: 8.8pt;
+            line-height: 1.34;
+        }
+        .print-bab-title {
+            background: #f0fdfa;
+            border-left: 3.5px solid #0f766e;
+            color: #0f172a;
+            padding: 2.5px 8px;
+            border-radius: 3px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 9.5pt;
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            break-after: avoid;
+            page-break-after: avoid;
+        }
+        .print-bab-box p { margin: 2px 0 3px; }
+        .print-bab-box ul { margin: 2px 0 3px; padding-left: 14px; }
+        .print-dalil {
+            background: #fffbeb;
+            border-left: 3px solid #d97706;
+            padding: 3px 7px;
+            border-radius: 3px;
+            margin: 3.5px 0;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .print-mini-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 7.7pt;
+            margin: 3px 0;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .print-mini-table th, .print-mini-table td {
+            border: 0.6pt solid #cbd5e1;
+            padding: 1.5px 4px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .print-mini-table th {
+            background: #0f172a;
+            color: #fcd34d;
+            font-weight: 600;
+        }
+        .print-mini-table tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+        .print-soal-item {
+            font-size: 8.3pt;
+            line-height: 1.28;
+            margin-bottom: 4px;
+            padding: 3px 5px;
+            background: #f8fafc;
+            border: 0.6pt solid #e2e8f0;
+            border-radius: 3px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .print-kunci-box {
+            background: #fffbeb;
+            border: 1px solid #d97706;
+            border-radius: 4px;
+            padding: 5px 8px;
+            font-size: 7.9pt;
+            margin-top: 6px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .print-flow-footer-preview {
+            column-span: all;
+            margin-top: 10px;
+            padding-top: 5px;
+            border-top: 1px solid #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            font-size: 7.4pt;
+            color: #475569;
+        }
+
+        /* Cover Page */
+        .cover-page {
+            background: linear-gradient(135deg, #0f172a 0%, #0f766e 58%, #115e59 100%);
+            color: white;
+            position: relative;
+        }
+        .cover-border {
+            position: absolute;
+            inset: 8mm;
+            border: 2.5px solid #fcd34d;
+            border-radius: 12px;
+            pointer-events: none;
+        }
+        .cover-border-inner {
+            position: absolute;
+            inset: 10.5mm;
+            border: 1px solid rgba(252, 211, 77, 0.55);
+            border-radius: 8px;
+            pointer-events: none;
+        }
+
+        /* Piagam Page */
+        .piagam-page {
+            background: #fffbeb;
+            border: 10px solid #0f172a;
+            position: relative;
+        }
+        .piagam-inner {
+            position: absolute;
+            inset: 5mm;
+            border: 3px double #d97706;
+            border-radius: 8px;
+            padding: 8mm 14mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        /* Aturan Khusus Saat Mencetak (Print) */
+        @page {
+            size: A4 landscape;
+            margin: 8mm 10mm 12mm 10mm;
+            @bottom-left {
+                content: "Buku Aqidah Dasar Jilid II – Memahami Keimanan | Yayasan Darul Muttaqien Talang Pangeran";
+                font-family: 'Inter', sans-serif;
+                font-size: 7.4pt;
+                color: #475569;
+                border-top: 0.5pt solid #cbd5e1;
+                padding-top: 2mm;
+                width: 100%;
+            }
+            @bottom-right {
+                content: "Halaman " counter(page);
+                font-family: 'Inter', sans-serif;
+                font-size: 7.4pt;
+                font-weight: 700;
+                color: #0f766e;
+                border-top: 0.5pt solid #cbd5e1;
+                padding-top: 2mm;
+            }
+        }
+        @page cover {
+            margin: 0;
+            @bottom-left { content: none; }
+            @bottom-right { content: none; }
+        }
+        @page piagam {
+            margin: 0;
+            @bottom-left { content: none; }
+            @bottom-right { content: none; }
+        }
+        @media print {
+            body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .no-print, #digital-mode { display: none !important; }
+            #print-mode { display: block !important; }
+            .print-wrapper { padding: 0 !important; gap: 0 !important; display: block !important; }
+            .book-page.cover-page {
+                page: cover;
+                width: 297mm !important;
+                height: 210mm !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                page-break-after: always !important;
+                break-after: page !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .book-page.piagam-page {
+                page: piagam;
+                width: 297mm !important;
+                height: 210mm !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                page-break-before: always !important;
+                break-before: page !important;
+                page-break-after: auto !important;
+                break-after: auto !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .print-flow-sheet {
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                column-count: 2 !important;
+                column-gap: 9mm !important;
+                column-rule: 0.75pt solid #cbd5e1 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .print-flow-footer-preview { display: none !important; }
+        }
+        @media screen and (max-width: 1100px) {
+            .print-wrapper { overflow-x: auto; align-items: flex-start; }
+        }
+
+        /* Flip Card 3D untuk Mode Digital */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .flipped .transform-style-3d { transform: rotateY(180deg); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- =========================================================
+         TOOLBAR ATAS (DISEMBUNYIKAN SAAT DICETAK)
+         ========================================================= -->
+    <header class="no-print sticky top-0 z-50 bg-slate-900 text-white shadow-lg border-b-4 border-amber-500">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-xl shadow">
+                    <i class="fa-solid fa-book-quran"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-base sm:text-lg leading-tight">Buku Aqidah Dasar Jilid II</h1>
+                    <p class="text-[11px] sm:text-xs text-teal-300">Memahami Keimanan • Yayasan Darul Muttaqien Talang Pangeran</p>
+                </div>
+            </div>
+
+            <!-- Mode Switcher & Tombol Cetak -->
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <div class="flex bg-slate-950/80 p-1 rounded-xl border border-slate-700">
+                    <button id="btn-mode-digital" onclick="switchAppMode('digital')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-amber-500 text-slate-950 shadow">
+                        <i class="fa-solid fa-tablet-screen-button mr-1"></i> Digital Interaktif
+                    </button>
+                    <button id="btn-mode-print" onclick="switchAppMode('print')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-200 hover:bg-slate-800">
+                        <i class="fa-solid fa-book-open mr-1"></i> Versi Cetak (A4)
+                    </button>
+                </div>
+                <button onclick="printBook()" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-xs sm:text-sm shadow transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i> Cetak Buku (PDF)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         MODE 1: VERSI DIGITAL INTERAKTIF
+         ========================================================= -->
+    <main id="digital-mode" class="no-print flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+        <!-- Info Banner & Progress -->
+        <div class="bg-gradient-to-r from-slate-900 via-teal-900 to-teal-700 text-white rounded-3xl p-5 mb-6 shadow-md flex flex-col md:flex-row items-center justify-between gap-4 border border-teal-600/40">
+            <div>
+                <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-bold mb-2">SD Kelas 4, 5 & 6 • Ahlussunnah wal Jama'ah</span>
+                <h2 class="font-display text-xl sm:text-2xl font-bold">Memahami Keimanan & Sifat 20 Allah</h2>
+                <p class="text-xs sm:text-sm text-teal-100">Rujukan: Imam Al-Asy'ari, Al-Maturidi, Ath-Thahawi & As-Sanusi (<em>Umm al-Barahin</em>).</p>
+            </div>
+            <div class="w-full md:w-64 bg-slate-950/40 rounded-2xl p-3 border border-white/15">
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                    <span>Progres Membaca</span>
+                    <span id="digital-progress-text">1 / 22</span>
+                </div>
+                <div class="w-full bg-slate-950/60 rounded-full h-2.5 overflow-hidden">
+                    <div id="digital-progress-bar" class="bg-amber-400 h-2.5 rounded-full transition-all duration-300" style="width: 5%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Navigasi Bab untuk HP -->
+        <div class="lg:hidden mb-4">
+            <label for="mobile-chapter-select" class="block text-xs font-bold text-slate-600 mb-1">Pilih Bab / Fitur:</label>
+            <select id="mobile-chapter-select" onchange="selectDigitalChapter(this.value)" class="w-full p-3 rounded-2xl border-2 border-teal-200 bg-white font-semibold text-sm text-slate-800 shadow-sm"></select>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Sidebar Daftar Bab (Desktop) -->
+            <aside class="hidden lg:block lg:col-span-4 xl:col-span-3 bg-white rounded-3xl shadow-sm border border-slate-200 p-4 sticky top-24 max-h-[calc(100vh-120px)] overflow-y-auto">
+                <h3 class="font-display font-bold text-slate-900 mb-3 flex items-center gap-2 text-base">
+                    <i class="fa-solid fa-list text-amber-500"></i> Daftar Isi & Fitur
+                </h3>
+                <div id="sidebar-chapter-list" class="space-y-1"></div>
+            </aside>
+
+            <!-- Area Konten Digital -->
+            <section class="lg:col-span-8 xl:col-span-9">
+                <div id="digital-content-area" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 min-h-[450px]">
+                    <!-- Konten dirender oleh JavaScript -->
+                </div>
+
+                <!-- Navigasi Bab Sebelumnya / Selanjutnya -->
+                <div class="flex items-center justify-between mt-5 gap-3">
+                    <button id="btn-prev-bab" onclick="navigateChapter(-1)" class="px-5 py-3 rounded-2xl bg-white border border-slate-200 hover:bg-teal-50 text-slate-700 font-semibold text-sm shadow-sm transition-all flex items-center gap-2 disabled:opacity-40">
+                        <i class="fa-solid fa-arrow-left"></i> Sebelumnya
+                    </button>
+                    <button id="btn-next-bab" onclick="navigateChapter(1)" class="px-5 py-3 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm shadow-md transition-all flex items-center gap-2 disabled:opacity-40">
+                        Selanjutnya <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- =========================================================
+         MODE 2: VERSI CETAK (A4 LANDSCAPE, 2 KOLOM PADAT)
+         ========================================================= -->
+    <section id="print-mode" class="hidden">
+        <div class="no-print max-w-4xl mx-auto mt-4 px-4">
+            <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-amber-950 text-sm">
+                <div>
+                    <i class="fa-solid fa-circle-info mr-1 text-amber-600"></i>
+                    <strong>Petunjuk Cetak:</strong> Klik tombol <strong>Cetak Buku (PDF)</strong>, pilih ukuran kertas <strong>A4</strong>, orientasi <strong>Landscape</strong>, dan aktifkan <em>Background Graphics</em>.
+                </div>
+                <button onclick="printBook()" class="shrink-0 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow">
+                    <i class="fa-solid fa-print mr-1"></i> Cetak Sekarang
+                </button>
+            </div>
+        </div>
+        <div id="print-pages-container" class="print-wrapper">
+            <!-- Semua halaman A4 Landscape dirender oleh JavaScript -->
+        </div>
+    </section>
+
+    <script>
+        /* =========================================================
+           INFORMASI & DATA LENGKAP JILID II (SD KELAS 4–6)
+           ========================================================= */
+        const bookInfo = {
+            title: "Buku Aqidah Dasar Jilid II – Memahami Keimanan",
+            publisher: "Yayasan Darul Muttaqien Talang Pangeran",
+            school: "MDTA Darul Muttaqien",
+            location: "Talang Pangeran, Teluk Gelam",
+            year: "2026"
+        };
+
+        const babData = [
+            {
+                id: "bab1", num: 1, bagian: "Bagian 1 – Mengenal Ilmu Tauhid & Dalil",
+                title: "Mengapa Kita Belajar Aqidah?",
+                ringkas: "Aqidah adalah fondasi keimanan seorang muslim. Dalam Hadis Jibril, agama Islam berdiri di atas tiga pilar: Islam (ibadah lahiriah), Iman (keyakinan batin), dan Ihsan (merasa diawasi Allah saat beribadah).",
+                poin: [
+                    "<strong>Imam Abul Hasan Al-Asy'ari (w. 324 H):</strong> Merumuskan Aqidah Ahlussunnah wal Jama'ah yang memadukan dalil wahyu (Al-Qur'an & Hadis) dengan akal sehat.",
+                    "<strong>Imam Abu Mansur Al-Maturidi (w. 333 H):</strong> Menjaga kemurnian akidah dengan menekankan peran akal dalam memahami kewajiban mengenal Allah.",
+                    "<strong>Imam Abu Ja'far Ath-Thahawi (w. 321 H):</strong> Penulis <em>Al-'Aqidah Ath-Thahawiyah</em>, ringkasan pokok iman yang disepakati para ulama.",
+                    "<strong>Imam Abu Abdillah As-Sanusi (w. 895 H):</strong> Penulis <em>Umm al-Barahin</em> yang menyusun sistematika Sifat 20 Allah dan Sifat Rasul."
+                ],
+                arab: "فَاعْلَمْ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ",
+                latin: "Fa‘lam annahū lā ilāha illallāh(u)",
+                arti: "Maka ketahuilah, bahwa tidak ada Tuhan (yang berhak disembah) selain Allah. (QS. Muhammad: 19)",
+                tabel: {
+                    head: ["Pilar", "Arti Singkat", "Contoh"],
+                    rows: [
+                        ["Islam", "Tunduk & patuh secara lahir", "Syahadat, shalat, zakat, puasa, haji"],
+                        ["Iman", "Keyakinan teguh dalam hati", "Percaya 6 Rukun Iman"],
+                        ["Ihsan", "Beribadah dengan penuh kesadaran", "Khusyuk seolah melihat/dilihat Allah"]
+                    ]
+                },
+                refleksi: "Belajar aqidah membuat ibadah kita kuat, tidak mudah bingung oleh pemahaman keliru, dan semakin mencintai Allah serta Rasul-Nya."
+            },
+            {
+                id: "bab2", num: 2, bagian: "Bagian 1 – Mengenal Ilmu Tauhid & Dalil",
+                title: "Dalil Naqli dan Pengantar Dalil Aqli",
+                ringkas: "Untuk membuktikan kebenaran aqidah, para ulama menggunakan dua bukti: Dalil Naqli (wahyu dari Al-Qur'an dan Hadis sahih) serta Dalil Aqli (bukti logika akal sehat).",
+                poin: [
+                    "<strong>Dalil Naqli:</strong> Teks ayat Al-Qur'an dan sabda Nabi Muhammad SAW. Ini adalah sumber utama keyakinan umat Islam.",
+                    "<strong>Dalil Aqli:</strong> Penalaran akal sehat untuk memperkuat iman. Analogi sederhana: Melihat sebuah bangunan rapi pasti ada arsiteknya; demikian pula alam semesta yang teratur pasti ada Penciptanya, yaitu Allah SWT."
+                ],
+                arab: "إِنَّ فِي خَلْقِ السَّمَاوَاتِ وَالْأَرْضِ وَاخْتِلَافِ اللَّيْلِ وَالنَّهَارِ لَآيَاتٍ لِأُولِي الْأَلْبَابِ",
+                latin: "Inna fī khalqis-samāwāti wal-arḍi wakhtilāfil-laili wan-nahāri la’āyātil li’ulil-albāb(i)",
+                arti: "Sesungguhnya dalam penciptaan langit dan bumi serta pergantian malam dan siang terdapat tanda-tanda bagi orang berakal. (QS. Ali 'Imran: 190)",
+                tabel: {
+                    head: ["Jenis Dalil", "Sumber", "Contoh"],
+                    rows: [
+                        ["Dalil Naqli", "Al-Qur'an & Hadis Sahih", "QS. Al-Ikhlas: 1 (Qul huwallāhu aḥad)"],
+                        ["Dalil Aqli", "Akal sehat & pengamatan alam", "Alam yang teratur bukti adanya Pencipta Yang Esa"]
+                    ]
+                },
+                refleksi: "Akal sehat dan wahyu tidak pernah bertentangan; keduanya saling menguatkan untuk menuntun manusia mengenal Allah."
+            },
+            {
+                id: "bab3", num: 3, bagian: "Bagian 1 – Mengenal Ilmu Tauhid & Dalil",
+                title: "Hukum Akal: Wajib, Mustahil, dan Jaiz",
+                ringkas: "Dalam kitab Umm al-Barahin, Imam As-Sanusi mengajarkan tiga hukum akal (Al-Hukmu Al-'Aqli) agar kita mudah memahami sifat-sifat Allah dan Rasul-Nya secara tepat.",
+                poin: [
+                    "<strong>Wajib 'Aqli:</strong> Sesuatu yang pasti ada menurut akal sehat dan tidak mungkin tidak ada (contoh: Allah pasti Ada dan Maha Kuasa).",
+                    "<strong>Mustahil 'Aqli:</strong> Sesuatu yang tidak mungkin ada menurut akal sehat (contoh: Allah tidak mungkin tiada atau lemah).",
+                    "<strong>Jaiz 'Aqli:</strong> Sesuatu yang mungkin terjadi dan mungkin tidak terjadi (contoh: Allah bebas menciptakan gunung tinggi atau tidak menciptakannya)."
+                ],
+                arab: "وَاللَّهُ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+                latin: "Wallāhu ‘alā kulli syai’in qadīr(un)",
+                arti: "Dan Allah Maha Kuasa atas segala sesuatu. (QS. Al-Baqarah: 284)",
+                tabel: {
+                    head: ["Hukum Akal", "Pengertian", "Contoh"],
+                    rows: [
+                        ["Wajib", "Pasti benar / tidak bisa ditolak akal", "Allah bersifat Wujud (Ada)"],
+                        ["Mustahil", "Pasti salah / tidak diterima akal", "Allah bersifat 'Adam (Tiada)"],
+                        ["Jaiz", "Boleh terjadi / boleh tidak terjadi", "Turunnya hujan hari ini"]
+                    ]
+                },
+                refleksi: "Dengan memahami Wajib, Mustahil, dan Jaiz, kita terhindar dari menyamakan sifat Allah dengan sifat makhluk."
+            },
+            {
+                id: "bab4", num: 4, bagian: "Bagian 2 – Sifat 20 Allah (Umm al-Barahin)",
+                title: "Sifat Nafsiyah (Wujud) & Dalilnya",
+                ringkas: "Imam As-Sanusi membagi 20 Sifat Wajib Allah ke dalam 4 kelompok: Nafsiyah, Salbiyah, Ma'ani, dan Ma'nawiyah. Kelompok pertama adalah Sifat Nafsiyah yang hanya terdiri dari satu sifat, yaitu Wujud.",
+                poin: [
+                    "<strong>Wujud (وُجُودٌ):</strong> Artinya Ada. Keberadaan Allah bersifat wajib (pasti), tidak didahului oleh ketiadaan, dan tidak akan berakhir.",
+                    "<strong>Dalil Aqli:</strong> Alam semesta yang indah, teratur, dan berubah-ubah ini tidak mungkin tercipta sendiri. Pasti ada Pencipta yang keberadaannya pasti, yaitu Allah SWT.",
+                    "<strong>Lawan (Mustahil):</strong> <em>'Adam</em> (عَدَمٌ) artinya tiada."
+                ],
+                arab: "اللَّهُ خَالِقُ كُلِّ شَيْءٍ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ وَكِيلٌ",
+                latin: "Allāhu khāliqu kulli syai’in wa huwa ‘alā kulli syai’in wakīl(un)",
+                arti: "Allah Pencipta segala sesuatu dan Dia Pemelihara atas segala sesuatu. (QS. Az-Zumar: 62)",
+                refleksi: "Keberadaan diri kita, jantung yang berdetak, dan bintang di langit menjadi bukti nyata adanya Allah."
+            },
+            {
+                id: "bab5", num: 5, bagian: "Bagian 2 – Sifat 20 Allah (Umm al-Barahin)",
+                title: "Sifat Salbiyah (5 Sifat)",
+                ringkas: "Sifat Salbiyah adalah lima sifat yang berfungsi menolak atau meniadakan sifat-sifat kekurangan yang tidak layak bagi Allah SWT.",
+                poin: [
+                    "1. <strong>Qidam</strong> (Terdahulu, tanpa permulaan) — Lawan: <em>Ḥudūts</em> (baru).",
+                    "2. <strong>Baqā'</strong> (Kekal abadi, tanpa akhir) — Lawan: <em>Fanā'</em> (rusak/binasa).",
+                    "3. <strong>Mukhālafatu lil Ḥawādits</strong> (Berbeda dengan segala makhluk) — Lawan: <em>Mumātsalah</em> (serupa).",
+                    "4. <strong>Qiyāmuhu Binafsih</strong> (Berdiri sendiri, tidak butuh tempat atau bantuan) — Lawan: <em>Iḥtiyāj</em> (butuh selain-Nya).",
+                    "5. <strong>Waḥdāniyah</strong> (Maha Esa dalam Dzat, Sifat, dan Perbuatan) — Lawan: <em>Ta'addud</em> (berbilang)."
+                ],
+                arab: "لَيْسَ كَمِثْلِهِ شَيْءٌ وَهُوَ السَّمِيعُ الْبَصِيرُ",
+                latin: "Laisa kamiṡlihī syai’un wa huwas-samī‘ul-baṣīr(u)",
+                arti: "Tidak ada sesuatu pun yang serupa dengan Dia. Dan Dia Yang Maha Mendengar lagi Maha Melihat. (QS. Asy-Syura: 11)",
+                refleksi: "Karena Allah Qiyamuhu Binafsih, kita tidak pernah membayangkan Allah membutuhkan ruang, tempat, atau pertolongan."
+            },
+            {
+                id: "bab6", num: 6, bagian: "Bagian 2 – Sifat 20 Allah (Umm al-Barahin)",
+                title: "Sifat Ma'ani (7 Sifat)",
+                ringkas: "Sifat Ma'ani adalah tujuh sifat kesempurnaan yang melekat secara pasti pada Dzat Allah SWT, melampaui segala sifat makhluk.",
+                poin: [
+                    "1. <strong>Qudrah</strong> (Berkuasa) — Allah mampu mewujudkan/meniadakan segala yang mungkin.",
+                    "2. <strong>Irādah</strong> (Berkehendak) — Segala sesuatu terjadi sesuai pilihan mutlak Allah.",
+                    "3. <strong>'Ilmu</strong> (Mengetahui) — Mengetahui segala hal lahir dan batin tanpa belajar.",
+                    "4. <strong>Ḥayāt</strong> (Hidup) — Hidup abadi tanpa roh, napas, atau makanan.",
+                    "5. <strong>Sama'</strong> (Mendengar) — Mendengar segala suara/bisikan tanpa telinga.",
+                    "6. <strong>Baṣar</strong> (Melihat) — Melihat segala sesuatu tanpa mata atau cahaya.",
+                    "7. <strong>Kalām</strong> (Berfirman) — Berfirman tanpa huruf, suara, atau alat ucap makhluk."
+                ],
+                arab: "وَعِنْدَهُ مَفَاتِحُ الْغَيْبِ لَا يَعْلَمُهَا إِلَّا هُوَ",
+                latin: "Wa ‘indahū mafātiḥul-ghaibi lā ya‘lamuhā illā hū(wa)",
+                arti: "Dan pada sisi Allah-lah kunci-kunci semua yang gaib; tidak ada yang mengetahuinya kecuali Dia. (QS. Al-An'am: 59)",
+                refleksi: "Menyadari sifat Ilmu, Sama', dan Bashar Allah menjaga lisan dan perilaku kita dari perbuatan tercela."
+            },
+            {
+                id: "bab7", num: 7, bagian: "Bagian 2 – Sifat 20 Allah (Umm al-Barahin)",
+                title: "Sifat Ma'nawiyah (7 Sifat)",
+                ringkas: "Sifat Ma'nawiyah adalah tujuh sifat keadaan yang tak terpisahkan (melazimi) dari ketujuh sifat Ma'ani Allah SWT.",
+                tabel: {
+                    head: ["No", "Sifat Ma'nawiyah", "Arti", "Sifat Mustahil"],
+                    rows: [
+                        ["14", "قَادِرًا (Qādiran)", "Maha Berkuasa", "Ajizan (Yang lemah)"],
+                        ["15", "مُرِيدًا (Murīdan)", "Maha Berkehendak", "Kārihan (Yang terpaksa)"],
+                        ["16", "عَالِمًا (‘Āliman)", "Maha Mengetahui", "Jāhilan (Yang bodoh)"],
+                        ["17", "حَيًّا (Ḥayyan)", "Maha Hidup", "Mayyitan (Yang mati)"],
+                        ["18", "سَمِيعًا (Samī‘an)", "Maha Mendengar", "Aṣamma (Yang tuli)"],
+                        ["19", "بَصِيرًا (Baṣīran)", "Maha Melihat", "A‘mā (Yang buta)"],
+                        ["20", "مُتَكَلِّمًا (Mutakalliman)", "Maha Berfirman", "Abkama (Yang bisu)"]
+                    ]
+                },
+                arab: "وَكَانَ اللَّهُ عَلِيمًا حَكِيمًا",
+                latin: "Wa kānallāhu ‘alīman ḥakīmā",
+                arti: "Dan Allah Maha Mengetahui lagi Maha Bijaksana. (QS. An-Nisa: 17)",
+                refleksi: "Ketujuh sifat Ma'nawiyah ini menegaskan bahwa Allah senantiasa dalam keadaan sempurna setiap saat."
+            },
+            {
+                id: "bab8", num: 8, bagian: "Bagian 2 – Sifat 20 Allah (Umm al-Barahin)",
+                title: "Sifat Mustahil & Sifat Jaiz bagi Allah",
+                ringkas: "Sebagai penyeimbang iman, kita wajib meyakini bahwa Allah mustahil memiliki 20 sifat kekurangan (lawan dari 20 sifat wajib), serta memiliki 1 Sifat Jaiz.",
+                poin: [
+                    "<strong>20 Sifat Mustahil:</strong> Kebalikan dari 20 sifat wajib (seperti 'Adam/tiada, Huduts/baru, Fana'/rusak, Mumatsalah/serupa, Ihtiyaj/butuh lain, Ta'addud/berbilang, Ajzun/lemah, Karahah/terpaksa, Jahlun/bodoh, Maut/mati, Shamam/tuli, Umyun/buta, Bukmun/bisu, dll).",
+                    "<strong>1 Sifat Jaiz bagi Allah:</strong> <em>Fi‘lu kulli mumkinin aw tarkuhu</em> (فِعْلُ كُلِّ مُمْكِنٍ أَوْ تَرْكُهُ) artinya Allah bebas berkehendak melakukan segala sesuatu yang mungkin atau meninggalkannya tanpa ada yang memaksa."
+                ],
+                arab: "وَرَبُّكَ يَخْلُقُ مَا يَشَاءُ وَيَخْتَارُ",
+                latin: "Wa rabbuka yakhluqu mā yasyā’u wa yakhtār(u)",
+                arti: "Dan Tuhanmu menciptakan apa yang Dia kehendaki dan memilihnya. (QS. Al-Qashash: 68)",
+                refleksi: "Total sifat Allah yang dipelajari dalam Aqidah 50 Imam As-Sanusi adalah 41 sifat (20 Wajib + 20 Mustahil + 1 Jaiz)."
+            },
+            {
+                id: "bab9", num: 9, bagian: "Bagian 3 – Mengenal Para Rasul Allah",
+                title: "Tugas Rasul & Perbedaan Nabi dan Rasul",
+                ringkas: "Untuk membimbing manusia menuju jalan kebenaran, Allah mengutus para Nabi dan Rasul. Keduanya adalah manusia laki-laki pilihan yang menerima wahyu.",
+                tabel: {
+                    head: ["Aspek", "Nabi", "Rasul"],
+                    rows: [
+                        ["Wahyu", "Menerima wahyu dari Allah", "Menerima wahyu dari Allah"],
+                        ["Syariat & Penyampaian", "Untuk dirinya sendiri / melanjutkan syariat rasul sebelumnya", "Membawa syariat baru & wajib menyampaikannya kepada umat"],
+                        ["Jumlah Wajib Diketahui", "25 Nabi dan Rasul (dimulai Adam AS, ditutup Muhammad SAW)", "Seluruh Rasul juga seorang Nabi"]
+                    ]
+                },
+                poin: [
+                    "<strong>Tugas Utama Rasul:</strong> Menyampaikan tauhid (menyembah Allah saja), memberi kabar gembira (surga), memberi peringatan (neraka), dan menjadi teladan akhlak mulia."
+                ],
+                arab: "وَمَا أَرْسَلْنَا مِنْ قَبْلِكَ مِنْ رَسُولٍ إِلَّا نُوحِي إِلَيْهِ أَنَّهُ لَا إِلَٰهَ إِلَّا أَنَا فَاعْبُدُونِ",
+                latin: "Wa mā arsalnā min qablika mir rasūlin illā nūḥī ilaihi annahū lā ilāha illā ana fa‘budūn(i)",
+                arti: "Tidaklah Kami utus seorang rasul pun sebelum kamu melainkan Kami wahyukan kepadanya bahwa tidak ada Tuhan selain Aku, maka sembahlah Aku. (QS. Al-Anbiya: 25)",
+                refleksi: "Bershalawat kepada Nabi Muhammad SAW adalah bukti cinta dan hormat kita kepada rasul terakhir."
+            },
+            {
+                id: "bab10", num: 10, bagian: "Bagian 3 – Mengenal Para Rasul Allah",
+                title: "Sifat Wajib, Mustahil, & Jaiz bagi Rasul",
+                ringkas: "Dalam rumus Aqidah 50 Imam As-Sanusi, terdapat 9 sifat bagi Rasul (4 Wajib, 4 Mustahil, dan 1 Jaiz), sehingga genap 41 + 9 = 50 Aqidah.",
+                tabel: {
+                    head: ["Sifat Wajib", "Arti", "Sifat Mustahil", "Arti"],
+                    rows: [
+                        ["صِدِّيقٌ (Ṣiddīq)", "Jujur / benar", "كَذِبٌ (Każib)", "Dusta / bohong"],
+                        ["أَمَانَةٌ (Amānah)", "Dapat dipercaya", "خِيَانَةٌ (Khiyānat)", "Khianat / berdosa"],
+                        ["تَبْلِيغٌ (Tablīgh)", "Menyampaikan", "كِتْمَانٌ (Kitmān)", "Menyembunyikan"],
+                        ["فَطَانَةٌ (Faṭānah)", "Cerdas", "بَلَادَةٌ (Balādah)", "Bodoh"]
+                    ]
+                },
+                poin: [
+                    "<strong>Sifat Jaiz bagi Rasul (<em>Al-A‘rāḍ al-Basyariyah</em>):</strong> Sifat manusiawi yang tidak mengurangi kemuliaan kenabian, seperti makan, minum, tidur, lelah, atau sakit ringan."
+                ],
+                arab: "وَمَا يَنْطِقُ عَنِ الْهَوَىٰ ۝ إِنْ هُوَ إِلَّا وَحْيٌ يُوحَىٰ",
+                latin: "Wa mā yanṭiqu ‘anil-hawā. In huwa illā waḥyun yūḥā",
+                arti: "Dan tiadalah yang diucapkannya itu menurut kemauan hawa nafsunya. Ucapannya itu tiada lain hanyalah wahyu yang diwahyukan. (QS. An-Najm: 3–4)",
+                refleksi: "Meneladani sifat Shiddiq, Amanah, Tabligh, dan Fathanah membentuk kita menjadi pelajar yang cerdas dan berintegritas."
+            },
+            {
+                id: "bab11", num: 11, bagian: "Bagian 3 – Mengenal Para Rasul Allah",
+                title: "Rasul Ulul Azmi dan Keteladanannya",
+                ringkas: "Ulul Azmi adalah gelar bagi lima rasul pilihan yang memiliki keteguhan hati, kesabaran, dan perjuangan paling luar biasa dalam menghadapi penentangan kaumnya.",
+                tabel: {
+                    head: ["No", "Nama Rasul", "Mukjizat / Keteladanan Utama"],
+                    rows: [
+                        ["1", "Nabi Nuh AS", "Membuat kapal besar; sabar berdakwah selama 950 tahun"],
+                        ["2", "Nabi Ibrahim AS", "Tidak terbakar api; teguh mencari kebenaran & patuh pada Allah"],
+                        ["3", "Nabi Musa AS", "Tongkat menjadi ular & membelah laut; pemberani melawan Fir'aun"],
+                        ["4", "Nabi Isa AS", "Menyembuhkan orang sakit atas izin Allah; rendah hati & penyayang"],
+                        ["5", "Nabi Muhammad SAW", "Al-Qur'an (mukjizat abadi); penutup para nabi & rahmat seluruh alam"]
+                    ]
+                },
+                arab: "فَاصْبِرْ كَمَا صَبَرَ أُولُو الْعَزْمِ مِنَ الرُّسُلِ",
+                latin: "Faṣbir kamā ṣabara ulul-‘azmi minar-rusul(i)",
+                arti: "Maka bersabarlah kamu seperti orang-orang yang mempunyai keteguhan hati dari rasul-rasul yang telah bersabar. (QS. Al-Ahqaf: 35)",
+                refleksi: "Saat menghadapi kesulitan belajar atau diejek teman, ingatlah kesabaran luar biasa para Rasul Ulul Azmi."
+            },
+            {
+                id: "bab12", num: 12, bagian: "Bagian 4 – Pendalaman Rukun Iman (Ath-Thahawiyah)",
+                title: "Beriman kepada Malaikat & 10 Tugas Utama",
+                ringkas: "Menurut Aqidah Ath-Thahawiyah, malaikat adalah makhluk gaib yang diciptakan dari cahaya (nur), tidak berjenis kelamin, tidak makan/minum, dan selalu patuh kepada Allah.",
+                tabel: {
+                    head: ["No", "Malaikat", "Tugas Utama"],
+                    rows: [
+                        ["1", "Jibril", "Menyampaikan wahyu kepada Nabi & Rasul"],
+                        ["2", "Mikail", "Mengatur hujan dan membagikan rezeki"],
+                        ["3", "Israfil", "Meniup sangkakala pada Hari Kiamat"],
+                        ["4", "Izrail", "Mencabut nyawa makhluk hidup"],
+                        ["5–6", "Munkar & Nakir", "Menanyai manusia di alam kubur"],
+                        ["7–8", "Raqib & Atid", "Mencatat amal baik & amal buruk manusia"],
+                        ["9", "Malik", "Penjaga pintu neraka"],
+                        ["10", "Ridwan", "Penjaga pintu surga"]
+                    ]
+                },
+                arab: "لَا يَعْصُونَ اللَّهَ مَا أَمَرَهُمْ وَيَفْعَلُونَ مَا يُؤْمَرُونَ",
+                latin: "Lā ya‘ṣūnallāha mā amarahum wa yaf‘alūna mā yu’marūn(a)",
+                arti: "Mereka tidak mendurhakai Allah terhadap apa yang diperintahkan-Nya dan selalu mengerjakan apa yang diperintahkan. (QS. At-Tahrim: 6)",
+                refleksi: "Yakin akan adanya Malaikat Raqib dan Atid membuat kita berhati-hati dalam berbicara dan bertindak."
+            },
+            {
+                id: "bab13", num: 13, bagian: "Bagian 4 – Pendalaman Rukun Iman (Ath-Thahawiyah)",
+                title: "Kitab-Kitab Allah & Keistimewaan Al-Qur'an",
+                ringkas: "Allah menurunkan 4 kitab suci utama serta beberapa shuhuf (lembaran wahyu, seperti kepada Nabi Ibrahim & Musa AS). Al-Qur'an adalah kalamullah yang terjaga keasliannya.",
+                poin: [
+                    "<strong>Taurat</strong> (Nabi Musa AS) • <strong>Zabur</strong> (Nabi Dawud AS) • <strong>Injil</strong> (Nabi Isa AS) • <strong>Al-Qur'an</strong> (Nabi Muhammad SAW).",
+                    "<strong>Keistimewaan Al-Qur'an:</strong> (1) Kalamullah yang mulia, (2) Menyempurnakan kitab sebelumnya, (3) Berlaku untuk seluruh umat manusia hingga kiamat, (4) Dijamin keasliannya oleh Allah SWT, (5) Membacanya bernilai ibadah."
+                ],
+                arab: "إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ",
+                latin: "Innā naḥnu nazzalnaż-żikra wa innā lahū laḥāfiẓūn(a)",
+                arti: "Sesungguhnya Kamilah yang menurunkan Al-Qur'an, dan pasti Kami (pula) yang memeliharanya. (QS. Al-Hijr: 9)",
+                refleksi: "Jadikan membaca, memahami, dan menghafal Al-Qur'an sebagai rutinitas terbaik setiap hari."
+            },
+            {
+                id: "bab14", num: 14, bagian: "Bagian 4 – Pendalaman Rukun Iman (Ath-Thahawiyah)",
+                title: "Beriman kepada Hari Akhir",
+                ringkas: "Hari Akhir (Kiamat) adalah berakhirnya kehidupan dunia dan mulainya kehidupan akhirat yang kekal. Imam Ath-Thahawi menegaskan wajibnya mengimani seluruh tahapannya.",
+                poin: [
+                    "<strong>Tanda-tanda Kiamat:</strong> Munculnya tanda kecil (banyaknya kebohongan, hilangnya amanah) dan tanda besar (turunnya Nabi Isa AS, keluarnya Dajjal, matahari terbit dari barat).",
+                    "<strong>Yaumul Ba'ats:</strong> Hari kebangkitan manusia dari alam kubur.",
+                    "<strong>Yaumul Hisab & Mizan:</strong> Hari perhitungan amal dan penimbangan amal baik serta buruk.",
+                    "<strong>Surga (Jannah) & Neraka (Nar):</strong> Balasan kekal bagi orang beriman yang taat dan bagi yang ingkar/durhaka."
+                ],
+                arab: "فَمَنْ ثَقُلَتْ مَوَازِينُهُ فَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ",
+                latin: "Faman ṡaqulat mawāzīnuhū fa’ulā’ika humul-mufliḥūn(a)",
+                arti: "Barang siapa berat timbangan (kebaikan)nya, maka mereka itulah orang-orang yang beruntung. (QS. Al-A'raf: 8)",
+                refleksi: "Memperberat timbangan amal baik dimulai dari shalat tepat waktu, jujur, dan berbakti kepada orang tua."
+            },
+            {
+                id: "bab15", num: 15, bagian: "Bagian 4 – Pendalaman Rukun Iman (Ath-Thahawiyah)",
+                title: "Beriman kepada Qada dan Qadar",
+                ringkas: "Qada adalah ketetapan Allah sejak zaman azali; Qadar adalah perwujudan ketetapan tersebut sesuai ukuran dan waktu yang tepat.",
+                poin: [
+                    "<strong>Ikhtiar:</strong> Berusaha sungguh-sungguh karena kita tidak tahu apa yang ditetapkan Allah di masa depan.",
+                    "<strong>Doa:</strong> Memohon pertolongan dan keberkahan dari Allah.",
+                    "<strong>Tawakal:</strong> Menyerahkan hasil usaha dengan hati tenang kepada Allah.",
+                    "<strong>Ridha & Sabar:</strong> Menerima ketetapan Allah dengan lapang dada—bersyukur saat senang dan sabar saat diuji."
+                ],
+                arab: "إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ",
+                latin: "Innā kulla syai’in khalaqnāhu biqadar(in)",
+                arti: "Sungguh, Kami menciptakan segala sesuatu menurut ukuran (takdir). (QS. Al-Qamar: 49)",
+                refleksi: "Iman pada takdir tidak membuat kita malas, justru membuat kita berani berusaha dan tidak mudah putus asa."
+            },
+            {
+                id: "bab16", num: 16, bagian: "Bagian 5 – Menjaga Aqidah dalam Kehidupan",
+                title: "Mengenal Syirik dan Cara Menghindarinya",
+                ringkas: "Syirik adalah menyekutukan Allah dengan sesuatu yang lain—baik dalam ibadah, doa, maupun keyakinan. Syirik adalah dosa besar yang sangat bertentangan dengan tauhid.",
+                poin: [
+                    "<strong>Syirik Besar (Syirik Akbar):</strong> Menyembah selain Allah, berdoa meminta kepada patung/kuburan/benda keramat, atau percaya jimat/dukun.",
+                    "<strong>Syirik Kecil (Syirik Asghar):</strong> Seperti <em>Riya'</em> (beribadah ingin dipuji manusia) dan bersumpah dengan nama selain Allah.",
+                    "<strong>Cara Menghindari:</strong> Selalu perbaiki niat ikhlas karena Allah, banyak berzikir, belajar ilmu tauhid, dan membaca doa perlindungan dari syirik."
+                ],
+                arab: "إِنَّ الشِّرْكَ لَظُلْمٌ عَظِيمٌ",
+                latin: "Innasy-syirka laẓulmun ‘aẓīm(un)",
+                arti: "Sesungguhnya mempersekutukan (Allah) adalah benar-benar kezaliman yang besar. (QS. Luqman: 13)",
+                refleksi: "Beribadahlah dengan ikhlas hanya mengharap ridha Allah, bukan pujian dari teman atau guru."
+            },
+            {
+                id: "bab17", num: 17, bagian: "Bagian 5 – Menjaga Aqidah dalam Kehidupan",
+                title: "Tawakal, Sabar, dan Syukur Tingkat Lanjut",
+                ringkas: "Tiga akhlak hati ini adalah buah dari aqidah yang kuat dan menjadi kunci kebahagiaan seorang mukmin di dunia dan akhirat.",
+                tabel: {
+                    head: ["Akhlak Hati", "Tingkatan / Praktik Sehari-hari"],
+                    rows: [
+                        ["Tawakal", "Berikhtiar maksimal, berdoa, tidak cemas berlebihan terhadap hasil"],
+                        ["Sabar", "(1) Sabar dalam ketaatan (rajin shalat), (2) Sabar menjauhi maksiat, (3) Sabar saat diuji"],
+                        ["Syukur", "Hati mengakui nikmat dari Allah, lisan mengucap Alhamdulillah, anggota tubuh taat"]
+                    ]
+                },
+                arab: "وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ",
+                latin: "Wa man yatawakkal ‘alallāhi fahuwa ḥasbuh(ū)",
+                arti: "Dan barang siapa bertawakal kepada Allah, niscaya Allah akan mencukupkan (keperluan)nya. (QS. At-Talaq: 3)",
+                refleksi: "Seorang muslim yang kuat aqidahnya akan selalu tenang: jika mendapat nikmat bersyukur, jika diuji bersabar."
+            },
+            {
+                id: "bab18", num: 18, bagian: "Bagian 5 – Menjaga Aqidah dalam Kehidupan",
+                title: "Glosarium Istilah Aqidah Penting",
+                ringkas: "Ringkasan istilah-istilah kunci yang sering ditemui dalam pelajaran Aqidah Dasar Jilid II untuk memudahkan hafalan.",
+                tabel: {
+                    head: ["Istilah", "Arti"],
+                    rows: [
+                        ["Aqidah", "Keyakinan pokok yang tertancap kuat di dalam hati"],
+                        ["Tauhid", "Mengesakan Allah dalam Dzat, Sifat, Perbuatan, dan Ibadah"],
+                        ["Dalil Naqli / Aqli", "Bukti dari Al-Qur'an & Hadis / Bukti dari akal sehat"],
+                        ["Nafsiyah / Salbiyah", "Sifat diri Allah (Wujud) / Sifat yang menolak kekurangan"],
+                        ["Ma'ani / Ma'nawiyah", "7 sifat kesempurnaan Allah / 7 sifat keadaan yang melaziminya"],
+                        ["Ma'shum", "Terjaganya para Nabi dan Rasul dari perbuatan dosa"],
+                        ["Ulul Azmi", "5 Rasul dengan keteguhan hati & kesabaran luar biasa"],
+                        ["Syirik / Riya'", "Menyekutukan Allah / Beramal demi pujian manusia"],
+                        ["Azali", "Ada tanpa didahului oleh permulaan"],
+                        ["Ikhtiar & Tawakal", "Usaha sungguh-sungguh & berserah diri pada hasil Allah"]
+                    ]
+                },
+                arab: "طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَىٰ كُلِّ مُسْلِمٍ",
+                latin: "Ṭalabul-‘ilmi farīḍatun ‘alā kulli muslim(in)",
+                arti: "Menuntut ilmu itu wajib bagi setiap muslim. (HR. Ibnu Majah)",
+                refleksi: "Selamat! Kamu telah menguasai seluruh materi Aqidah Dasar Jilid II. Terus semangat menuju Jilid III!"
+            }
+        ];
+
+        // Data Kartu Balik 3D (20 Sifat Allah + 4 Sifat Rasul)
+        const flashcardData = [
+            // 20 Sifat Allah
+            { arab: "وُجُودٌ", latin: "Wujud", arti: "Ada", lawan: "'Adam (Tiada)", cat: "Nafsiyah" },
+            { arab: "قِدَمٌ", latin: "Qidam", arti: "Terdahulu (tanpa awal)", lawan: "Ḥudūts (Baru)", cat: "Salbiyah" },
+            { arab: "بَقَاءٌ", latin: "Baqā'", arti: "Kekal (tanpa akhir)", lawan: "Fanā' (Rusak)", cat: "Salbiyah" },
+            { arab: "مُخَالَفَةٌ لِلْحَوَادِثِ", latin: "Mukhālafatu lil Ḥawādits", arti: "Berbeda dari makhluk", lawan: "Mumātsalah (Serupa)", cat: "Salbiyah" },
+            { arab: "قِيَامُهُ بِنَفْسِهِ", latin: "Qiyāmuhu Binafsih", arti: "Berdiri sendiri", lawan: "Iḥtiyāj (Butuh lain)", cat: "Salbiyah" },
+            { arab: "وَحْدَانِيَّةٌ", latin: "Waḥdāniyah", arti: "Maha Esa (Satu)", lawan: "Ta'addud (Berbilang)", cat: "Salbiyah" },
+            { arab: "قُدْرَةٌ", latin: "Qudrah", arti: "Berkuasa", lawan: "'Ajzun (Lemah)", cat: "Ma'ani" },
+            { arab: "إِرَادَةٌ", latin: "Irādah", arti: "Berkehendak", lawan: "Karāhah (Terpaksa)", cat: "Ma'ani" },
+            { arab: "عِلْمٌ", latin: "'Ilmu", arti: "Mengetahui", lawan: "Jahlun (Bodoh)", cat: "Ma'ani" },
+            { arab: "حَيَاةٌ", latin: "Ḥayāt", arti: "Hidup", lawan: "Mautun (Mati)", cat: "Ma'ani" },
+            { arab: "سَمْعٌ", latin: "Sama'", arti: "Mendengar", lawan: "Ṣamam (Tuli)", cat: "Ma'ani" },
+            { arab: "بَصَرٌ", latin: "Baṣar", arti: "Melihat", lawan: "'Umyun (Buta)", cat: "Ma'ani" },
+            { arab: "كَلَامٌ", latin: "Kalām", arti: "Berfirman", lawan: "Bukmun (Bisu)", cat: "Ma'ani" },
+            { arab: "قَادِرًا", latin: "Qādiran", arti: "Maha Berkuasa", lawan: "'Ājizan (Yang lemah)", cat: "Ma'nawiyah" },
+            { arab: "مُرِيدًا", latin: "Murīdan", arti: "Maha Berkehendak", lawan: "Kārihan (Yang terpaksa)", cat: "Ma'nawiyah" },
+            { arab: "عَالِمًا", latin: "'Āliman", arti: "Maha Mengetahui", lawan: "Jāhilan (Yang bodoh)", cat: "Ma'nawiyah" },
+            { arab: "حَيًّا", latin: "Ḥayyan", arti: "Maha Hidup", lawan: "Mayyitan (Yang mati)", cat: "Ma'nawiyah" },
+            { arab: "سَمِيعًا", latin: "Samī'an", arti: "Maha Mendengar", lawan: "Aṣamma (Yang tuli)", cat: "Ma'nawiyah" },
+            { arab: "بَصِيرًا", latin: "Baṣīran", arti: "Maha Melihat", lawan: "A'mā (Yang buta)", cat: "Ma'nawiyah" },
+            { arab: "مُتَكَلِّمًا", latin: "Mutakalliman", arti: "Maha Berfirman", lawan: "Abkama (Yang bisu)", cat: "Ma'nawiyah" },
+            // 4 Sifat Rasul
+            { arab: "صِدِّيقٌ", latin: "Ṣiddīq", arti: "Jujur / selalu benar", lawan: "Każib (Dusta)", cat: "Sifat Rasul" },
+            { arab: "أَمَانَةٌ", latin: "Amānah", arti: "Dapat dipercaya", lawan: "Khiyānat (Khianat)", cat: "Sifat Rasul" },
+            { arab: "تَبْلِيغٌ", latin: "Tablīgh", arti: "Menyampaikan wahyu", lawan: "Kitmān (Menyembunyikan)", cat: "Sifat Rasul" },
+            { arab: "فَطَانَةٌ", latin: "Faṭānah", arti: "Cerdas & bijaksana", lawan: "Balādah (Bodoh)", cat: "Sifat Rasul" }
+        ];
+
+        // 20 Soal Evaluasi Akhir Jilid II (Tingkat SD Kelas 4–6)
+        const quizQuestions = [
+            { q: "Dua imam besar perumus utama Aqidah Ahlussunnah wal Jama'ah yang memadukan dalil naqli dan aqli adalah ...", opts: ["Imam Al-Asy'ari & Al-Maturidi", "Imam Bukhari & Muslim", "Imam Syafi'i & Malik"], ans: 0, exp: "Imam Abul Hasan Al-Asy'ari dan Imam Abu Mansur Al-Maturidi adalah dua pilar utama Ahlussunnah." },
+            { q: "Dalil yang bersumber langsung dari ayat Al-Qur'an dan Hadis sahih disebut ...", opts: ["Dalil Aqli", "Dalil Naqli", "Hukum Akal"], ans: 1, exp: "Naqli artinya dinukil/diambil langsung dari wahyu (Al-Qur'an dan Hadis)." },
+            { q: "Menurut hukum akal, sesuatu yang pasti benar dan tidak mungkin tidak ada disebut ...", opts: ["Jaiz 'Aqli", "Mustahil 'Aqli", "Wajib 'Aqli"], ans: 2, exp: "Wajib 'Aqli adalah hal yang keberadaannya pasti diterima akal sehat, seperti Allah pasti Wujud." },
+            { q: "Dalam kitab Umm al-Barahin, sifat Allah 'Wujud' termasuk ke dalam kelompok sifat ...", opts: ["Nafsiyah", "Salbiyah", "Ma'ani"], ans: 0, exp: "Wujud adalah satu-satunya sifat dalam kelompok Nafsiyah." },
+            { q: "Sifat mustahil (lawan) dari 'Qidam' (Terdahulu tanpa permulaan) adalah ...", opts: ["Fana'", "Ḥudūts (Baru)", "'Adam"], ans: 1, exp: "Lawan Qidam adalah Huduts (baru/ada permulaannya)." },
+            { q: "Sifat 'Qiyāmuhu Binafsih' artinya Allah SWT ...", opts: ["Maha Mendengar", "Berdiri sendiri & tidak butuh tempat", "Maha Esa"], ans: 1, exp: "Allah tidak membutuhkan tempat, ruang, atau bantuan makhluk." },
+            { q: "Lawan (sifat mustahil) dari 'Waḥdāniyah' (Maha Esa) adalah ...", opts: ["Ta'addud (Berbilang)", "Bukmun", "Karāhah"], ans: 0, exp: "Ta'addud artinya banyak/berbilang, mustahil bagi Allah." },
+            { q: "Qudrah, Irādah, 'Ilmu, Ḥayāt, Sama', Baṣar, dan Kalām adalah tujuh sifat dalam kelompok ...", opts: ["Salbiyah", "Ma'ani", "Nafsiyah"], ans: 1, exp: "Ketujuh sifat tersebut adalah kelompok Sifat Ma'ani." },
+            { q: "Arti dari sifat Jaiz bagi Allah 'Fi‘lu kulli mumkinin aw tarkuhu' adalah ...", opts: ["Allah wajib memberi hujan", "Allah bebas berbuat atau tidak berbuat segala yang mungkin", "Allah sama dengan makhluk"], ans: 1, exp: "Kehendak Allah mutlak tanpa paksaan apa pun." },
+            { q: "Perbedaan utama antara Rasul dan Nabi adalah ...", opts: ["Rasul tidak makan", "Rasul wajib menyampaikan wahyu/syariat baru kepada umat", "Nabi tidak menerima wahyu"], ans: 1, exp: "Baik Nabi maupun Rasul menerima wahyu, namun Rasul wajib menyampaikannya kepada umat." },
+            { q: "Sifat mustahil dari sifat wajib Rasul 'Tablīgh' (menyampaikan) adalah ...", opts: ["Każib", "Kitmān (Menyembunyikan)", "Balādah"], ans: 1, exp: "Mustahil seorang Rasul menyembunyikan wahyu Allah." },
+            { q: "Sifat kemanusiaan yang boleh ada pada diri Rasul (seperti makan, minum, tidur) disebut ...", opts: ["Al-A‘rāḍ al-Basyariyah", "Ma'shum", "Salbiyah"], ans: 0, exp: "Al-A'radh al-Basyariyah tidak mengurangi derajat kenabian mereka." },
+            { q: "Berikut ini yang merupakan urutan 5 Rasul Ulul Azmi adalah ...", opts: ["Nuh, Ibrahim, Musa, Isa, Muhammad", "Adam, Idris, Nuh, Hud, Saleh", "Musa, Harun, Dawud, Sulaiman, Isa"], ans: 0, exp: "Lima Rasul Ulul Azmi: Nuh, Ibrahim, Musa, Isa, dan Muhammad SAW." },
+            { q: "Malaikat yang bertugas menanyai manusia di alam kubur adalah ...", opts: ["Raqib dan Atid", "Munkar dan Nakir", "Malik dan Ridwan"], ans: 1, exp: "Munkar dan Nakir bertugas menanyai manusia di alam kubur." },
+            { q: "Malaikat penjaga pintu surga dan pintu neraka berturut-turut adalah ...", opts: ["Ridwan dan Malik", "Malik dan Ridwan", "Israfil dan Izrail"], ans: 0, exp: "Ridwan menjaga surga, sedangkan Malik menjaga neraka." },
+            { q: "Kitab suci yang diturunkan Allah kepada Nabi Dawud AS adalah ...", opts: ["Taurat", "Zabur", "Injil"], ans: 1, exp: "Taurat (Musa), Zabur (Dawud), Injil (Isa), Al-Qur'an (Muhammad)." },
+            { q: "Hari ditimbangnya amal baik dan amal buruk manusia di akhirat disebut ...", opts: ["Yaumul Ba'ats", "Yaumul Mīzān", "Alam Kubur"], ans: 1, exp: "Mizan artinya timbangan amal." },
+            { q: "Berusaha sungguh-sungguh, berdoa, lalu berserah diri atas hasilnya kepada Allah disebut ...", opts: ["Riya'", "Tawakal", "Putus asa"], ans: 1, exp: "Tawakal selalu didahului ikhtiar dan doa." },
+            { q: "Beribadah atau beramal baik dengan niat agar dipuji oleh manusia termasuk contoh ...", opts: ["Syirik kecil (Riya')", "Tawakal", "Ihsan"], ans: 0, exp: "Riya' merusak keikhlasan dan termasuk syirik kecil." },
+            { q: "Salah satu bentuk kesabaran yang harus dimiliki pelajar muslim adalah ...", opts: ["Sabar dalam ketaatan (rajin shalat & belajar)", "Sabar bermalas-malasan", "Menunda tugas terus"], ans: 0, exp: "Sabar mencakup sabar dalam taat, sabar menjauhi maksiat, dan sabar menghadapi ujian." }
+        ];
+
+        /* =========================================================
+           STATE & FUNGSI NAVIGASI DIGITAL
+           ========================================================= */
+        const digitalMenuItems = [
+            { id: "pengantar", label: "Kata Pengantar & Petunjuk", icon: "fa-book-open" },
+            ...babData.map(b => ({ id: b.id, label: `Bab ${b.num}: ${b.title}`, icon: "fa-bookmark" })),
+            { id: "flashcard", label: "Kartu Balik 3D (Sifat 20 & Rasul)", icon: "fa-layer-group" },
+            { id: "kuis", label: "Kuis Evaluasi Akhir (20 Soal)", icon: "fa-gamepad" },
+            { id: "piagam", label: "Generator Piagam Digital", icon: "fa-certificate" }
+        ];
+
+        let currentChapterId = "pengantar";
+        let quizAnswers = new Array(20).fill(null);
+        let quizScore = 0;
+        let quizSubmitted = false;
+
+        function switchAppMode(mode) {
+            const digitalEl = document.getElementById('digital-mode');
+            const printEl = document.getElementById('print-mode');
+            const btnDigital = document.getElementById('btn-mode-digital');
+            const btnPrint = document.getElementById('btn-mode-print');
+
+            if (mode === 'digital') {
+                digitalEl.classList.remove('hidden');
+                printEl.classList.add('hidden');
+                btnDigital.classList.add('bg-amber-500', 'text-slate-950', 'shadow');
+                btnDigital.classList.remove('text-slate-200', 'hover:bg-slate-800');
+                btnPrint.classList.remove('bg-amber-500', 'text-slate-950', 'shadow');
+                btnPrint.classList.add('text-slate-200', 'hover:bg-slate-800');
+            } else {
+                digitalEl.classList.add('hidden');
+                printEl.classList.remove('hidden');
+                btnPrint.classList.add('bg-amber-500', 'text-slate-950', 'shadow');
+                btnPrint.classList.remove('text-slate-200', 'hover:bg-slate-800');
+                btnDigital.classList.remove('bg-amber-500', 'text-slate-950', 'shadow');
+                btnDigital.classList.add('text-slate-200', 'hover:bg-slate-800');
+            }
+        }
+
+        function printBook() {
+            switchAppMode('print');
+            setTimeout(() => { window.print(); }, 200);
+        }
+
+        function renderDigitalNav() {
+            const sidebar = document.getElementById('sidebar-chapter-list');
+            const mobileSel = document.getElementById('mobile-chapter-select');
+
+            sidebar.innerHTML = digitalMenuItems.map(item => `
+                <button onclick="selectDigitalChapter('${item.id}')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all ${currentChapterId === item.id ? 'bg-teal-700 text-white shadow-sm' : 'text-slate-700 hover:bg-teal-50'}">
+                    <i class="fa-solid ${item.icon} w-4 text-center ${currentChapterId === item.id ? 'text-amber-300' : 'text-teal-600'}"></i>
+                    <span class="truncate">${item.label}</span>
+                </button>
+            `).join('');
+
+            mobileSel.innerHTML = digitalMenuItems.map(item => `
+                <option value="${item.id}" ${currentChapterId === item.id ? 'selected' : ''}>${item.label}</option>
+            `).join('');
+
+            const idx = digitalMenuItems.findIndex(i => i.id === currentChapterId);
+            const total = digitalMenuItems.length;
+            document.getElementById('digital-progress-text').innerText = `${idx + 1} / ${total}`;
+            document.getElementById('digital-progress-bar').style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
+
+            document.getElementById('btn-prev-bab').disabled = idx === 0;
+            document.getElementById('btn-next-bab').disabled = idx === total - 1;
+        }
+
+        function selectDigitalChapter(id) {
+            currentChapterId = id;
+            renderDigitalNav();
+            renderDigitalContent();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigateChapter(delta) {
+            const idx = digitalMenuItems.findIndex(i => i.id === currentChapterId);
+            const nextIdx = idx + delta;
+            if (nextIdx >= 0 && nextIdx < digitalMenuItems.length) {
+                selectDigitalChapter(digitalMenuItems[nextIdx].id);
+            }
+        }
+
+        function renderDigitalContent() {
+            const area = document.getElementById('digital-content-area');
+
+            if (currentChapterId === 'pengantar') {
+                area.innerHTML = `
+                    <div class="text-center border-b border-slate-100 pb-6 mb-6">
+                        <div class="font-arab text-3xl text-teal-800 font-bold mb-2">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Kata Pengantar & Petunjuk Belajar</h2>
+                        <p class="text-xs text-teal-700 font-semibold mt-1">Diterbitkan oleh ${bookInfo.publisher}</p>
+                    </div>
+                    <div class="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed">
+                        <p>Segala puji bagi Allah SWT atas nikmat iman, Islam, dan kesempatan menuntut ilmu. <strong>Buku Aqidah Dasar Jilid II – Memahami Keimanan</strong> ini melanjutkan fondasi Jilid I dengan pembahasan yang lebih terstruktur dan mendalam bagi siswa <strong>SD Kelas 4, 5, dan 6</strong>.</p>
+                        <p>Materi merujuk pada kerangka <strong>Ahlussunnah wal Jama'ah</strong> melalui pemikiran Imam Abul Hasan al-Asy'ari, Imam Abu Mansur al-Maturidi, Imam Abu Ja'far ath-Thahawi, dan sistematika Sifat 20 dari <em>Umm al-Barahin</em> karya Imam Abu Abdillah as-Sanusi.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                            <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4 text-sm text-teal-950">
+                                <strong class="font-display block mb-1"><i class="fa-solid fa-layer-group text-teal-600 mr-1"></i> Struktur 5 Bagian Utama:</strong>
+                                <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm">
+                                    <li><strong>Bagian 1 (Bab 1–3):</strong> Ilmu Tauhid, Dalil & Hukum Akal</li>
+                                    <li><strong>Bagian 2 (Bab 4–8):</strong> Sifat 20, Mustahil & Jaiz Allah</li>
+                                    <li><strong>Bagian 3 (Bab 9–11):</strong> Nabi, Rasul & Ulul Azmi</li>
+                                    <li><strong>Bagian 4 (Bab 12–15):</strong> Pendalaman Rukun Iman</li>
+                                    <li><strong>Bagian 5 (Bab 16–18):</strong> Menjaga Aqidah & Glosarium</li>
+                                </ul>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm text-amber-950">
+                                <strong class="font-display block mb-1"><i class="fa-solid fa-lightbulb text-amber-600 mr-1"></i> Petunjuk Penggunaan:</strong>
+                                <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm">
+                                    <li>Baca setiap bab berurutan dari Bab 1 sampai Bab 18.</li>
+                                    <li>Gunakan <strong>Kartu Balik 3D</strong> untuk menghafal Sifat 20 & lawannya.</li>
+                                    <li>Kerjakan <strong>Kuis 20 Soal</strong> untuk mengukur pemahaman.</li>
+                                    <li>Cetak atau simpan <strong>Piagam Digital</strong> sebagai apresiasi belajar.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            if (currentChapterId === 'flashcard') {
+                area.innerHTML = `
+                    <div class="mb-6">
+                        <h2 class="font-display text-2xl font-bold text-slate-900"><i class="fa-solid fa-layer-group text-amber-500 mr-2"></i> Kartu Balik 3D: Sifat 20 Allah & Sifat Rasul</h2>
+                        <p class="text-sm text-slate-600">Ketuk kartu untuk melihat arti, kategori, dan sifat mustahilnya (lawan).</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        ${flashcardData.map(c => {
+                            const badgeColor = c.cat === 'Nafsiyah' ? 'bg-amber-100 text-amber-800' :
+                                               c.cat === 'Salbiyah' ? 'bg-sky-100 text-sky-800' :
+                                               c.cat === 'Ma\'ani' ? 'bg-teal-100 text-teal-800' :
+                                               c.cat === 'Ma\'nawiyah' ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800';
+                            return `
+                            <div class="perspective-1000 h-44 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                                <div class="relative w-full h-full transform-style-3d">
+                                    <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-slate-50 to-white border-2 border-slate-200 hover:border-teal-400 rounded-2xl p-4 flex flex-col justify-between text-center shadow-sm">
+                                        <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full self-center ${badgeColor}">${c.cat}</span>
+                                        <div>
+                                            <div class="font-arab text-2xl sm:text-3xl text-slate-900 font-bold leading-tight">${c.arab}</div>
+                                            <div class="font-display font-bold text-teal-800 text-sm mt-1">${c.latin}</div>
+                                        </div>
+                                        <span class="text-[10px] text-slate-400">Ketuk untuk balik <i class="fa-solid fa-rotate"></i></span>
+                                    </div>
+                                    <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-900 text-white rounded-2xl p-4 flex flex-col items-center justify-center text-center shadow-md border-2 border-amber-500">
+                                        <div class="text-[10px] text-amber-400 font-bold uppercase tracking-wide mb-0.5">${c.cat}</div>
+                                        <div class="font-display text-base font-bold mb-2">${c.arti}</div>
+                                        <div class="text-[11px] bg-teal-900/80 border border-teal-600 rounded-xl px-3 py-1 text-teal-100">
+                                            Lawan (Mustahil): <strong class="text-amber-300">${c.lawan}</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                `;
+                return;
+            }
+
+            if (currentChapterId === 'kuis') {
+                renderDigitalQuiz(area);
+                return;
+            }
+
+            if (currentChapterId === 'piagam') {
+                renderDigitalPiagam(area);
+                return;
+            }
+
+            // Render Bab 1–18
+            const bab = babData.find(b => b.id === currentChapterId);
+            if (!bab) return;
+
+            area.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-teal-100 text-teal-800 text-xs font-bold mb-1">${bab.bagian}</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Bab ${bab.num}: ${bab.title}</h2>
+                    </div>
+                    <span class="w-12 h-12 rounded-2xl bg-slate-900 text-amber-400 font-display font-bold text-xl flex items-center justify-center shadow">${bab.num}</span>
+                </div>
+
+                <div class="space-y-5 text-sm sm:text-base text-slate-700 leading-relaxed">
+                    <p class="bg-slate-50 border border-slate-200 rounded-2xl p-4">${bab.ringkas}</p>
+
+                    ${bab.poin ? `
+                        <ul class="space-y-2 list-disc list-inside text-slate-700 bg-white border border-slate-100 rounded-2xl p-4 shadow-sm">
+                            ${bab.poin.map(p => `<li>${p}</li>`).join('')}
+                        </ul>
+                    ` : ''}
+
+                    ${bab.tabel ? `
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead class="bg-slate-900 text-amber-300">
+                                    <tr>${bab.tabel.head.map(h => `<th class="p-3 font-semibold">${h}</th>`).join('')}</tr>
+                                </thead>
+                                <tbody>
+                                    ${bab.tabel.rows.map((r, i) => `
+                                        <tr class="${i % 2 === 0 ? 'bg-white' : 'bg-slate-50'} border-t border-slate-200">
+                                            ${r.map(cell => `<td class="p-2.5">${cell}</td>`).join('')}
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    ` : ''}
+
+                    <div class="bg-amber-50 border-l-4 border-amber-500 rounded-2xl p-5">
+                        <div class="text-xs font-bold text-amber-800 uppercase mb-2"><i class="fa-solid fa-star mr-1"></i> Dalil Naqli</div>
+                        <div class="font-arab text-2xl sm:text-3xl text-slate-900 font-bold mb-2 text-right">${bab.arab}</div>
+                        <div class="italic text-sm font-semibold text-amber-900 mb-1">${bab.latin}</div>
+                        <div class="text-sm text-slate-700">"${bab.arti}"</div>
+                    </div>
+
+                    <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4">
+                        <h3 class="font-display font-bold text-teal-900 mb-1 text-sm"><i class="fa-solid fa-heart mr-1 text-teal-600"></i> Refleksi & Pengamalan</h3>
+                        <p class="text-xs sm:text-sm text-teal-900">${bab.refleksi}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderDigitalQuiz(area) {
+            let predikat = quizScore >= 90 ? "Mumtāz (Luar Biasa!)" : (quizScore >= 75 ? "Jayyid Jiddan (Sangat Baik!)" : "Jayyid (Bagus, Terus Belajar!)");
+            const answeredCount = quizAnswers.filter(a => a !== null).length;
+            area.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-100">
+                    <div>
+                        <h2 class="font-display text-2xl font-bold text-slate-900"><i class="fa-solid fa-gamepad text-amber-500 mr-2"></i> Kuis Evaluasi Akhir Jilid II (20 Soal)</h2>
+                        <p class="text-xs sm:text-sm text-slate-600">Terjawab: <strong>${answeredCount} / 20</strong> soal. Klik <strong>Kirim & Hitung Skor</strong> setelah selesai.</p>
+                    </div>
+                    ${quizSubmitted ? `<div class="bg-amber-100 border-2 border-amber-500 text-amber-950 rounded-2xl px-4 py-2 text-center shrink-0">
+                        <div class="text-[10px] font-bold uppercase">Skor Kamu</div>
+                        <div class="font-display text-2xl font-bold">${quizScore} / 100</div>
+                        <div class="text-[11px] font-semibold">${predikat}</div>
+                    </div>` : ''}
+                </div>
+
+                <!-- Progress Bar Kuis -->
+                <div class="w-full bg-slate-100 h-2.5 rounded-full mb-5 overflow-hidden">
+                    <div class="bg-teal-600 h-2.5 transition-all duration-300" style="width: ${(answeredCount / 20) * 100}%"></div>
+                </div>
+
+                <div class="space-y-4">
+                    ${quizQuestions.map((item, qIdx) => `
+                        <div class="p-4 rounded-2xl border ${quizSubmitted ? (quizAnswers[qIdx] === item.ans ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300') : 'bg-slate-50 border-slate-200'}">
+                            <p class="font-semibold text-sm text-slate-800 mb-3">${qIdx + 1}. ${item.q}</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                ${item.opts.map((opt, oIdx) => {
+                                    const selected = quizAnswers[qIdx] === oIdx;
+                                    let btnClass = selected ? "bg-slate-900 text-amber-300 border-slate-900" : "bg-white text-slate-700 border-slate-200 hover:border-teal-500";
+                                    if (quizSubmitted) {
+                                        if (oIdx === item.ans) btnClass = "bg-emerald-600 text-white border-emerald-700";
+                                        else if (selected && oIdx !== item.ans) btnClass = "bg-rose-500 text-white border-rose-600";
+                                    }
+                                    return `<button onclick="selectQuizAnswer(${qIdx}, ${oIdx})" class="text-left text-xs sm:text-sm p-2.5 rounded-xl border-2 font-medium transition-all ${btnClass}">${String.fromCharCode(97 + oIdx)}. ${opt}</button>`;
+                                }).join('')}
+                            </div>
+                            ${quizSubmitted ? `<div class="mt-2.5 text-xs px-3 py-1.5 rounded-xl bg-white/80 text-slate-700 border border-slate-200"><strong>Pembahasan:</strong> ${item.exp}</div>` : ''}
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="mt-6 flex flex-wrap gap-3 justify-center">
+                    <button onclick="submitDigitalQuiz()" class="px-6 py-3 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-bold shadow-md">
+                        <i class="fa-solid fa-check-double mr-2"></i> Kirim & Hitung Skor
+                    </button>
+                    <button onclick="resetDigitalQuiz()" class="px-6 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold">
+                        <i class="fa-solid fa-rotate-right mr-2"></i> Ulangi Kuis
+                    </button>
+                    ${quizSubmitted ? `<button onclick="selectDigitalChapter('piagam')" class="px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold shadow-md">
+                        <i class="fa-solid fa-certificate mr-2"></i> Lihat Piagam Digitalku!
+                    </button>` : ''}
+                </div>
+            `;
+        }
+
+        function selectQuizAnswer(qIdx, oIdx) {
+            if (quizSubmitted) return;
+            quizAnswers[qIdx] = oIdx;
+            renderDigitalQuiz(document.getElementById('digital-content-area'));
+        }
+
+        function submitDigitalQuiz() {
+            let correct = 0;
+            quizQuestions.forEach((q, i) => { if (quizAnswers[i] === q.ans) correct++; });
+            quizScore = correct * 5;
+            quizSubmitted = true;
+            renderDigitalQuiz(document.getElementById('digital-content-area'));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetDigitalQuiz() {
+            quizAnswers = new Array(20).fill(null);
+            quizScore = 0;
+            quizSubmitted = false;
+            renderDigitalQuiz(document.getElementById('digital-content-area'));
+        }
+
+        function renderDigitalPiagam(area) {
+            const predikat = quizSubmitted
+                ? (quizScore >= 90 ? "Mumtāz (Luar Biasa)" : (quizScore >= 75 ? "Jayyid Jiddan (Sangat Baik)" : "Jayyid (Bagus)"))
+                : "Peserta Terbaik";
+
+            area.innerHTML = `
+                <div class="mb-6">
+                    <h2 class="font-display text-2xl font-bold text-slate-900"><i class="fa-solid fa-certificate text-amber-500 mr-2"></i> Generator Piagam Digital</h2>
+                    <p class="text-sm text-slate-600">Ketik nama dan kelasmu. Data ini otomatis tampil pada Piagam Digital maupun halaman terakhir Versi Cetak!</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Nama Lengkap Santri:</label>
+                        <input id="input-santri-nama" type="text" placeholder="Contoh: Aisyah Putri" oninput="updatePiagamPreview()" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-600 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Kelas / Kelompok:</label>
+                        <input id="input-santri-kelas" type="text" placeholder="Contoh: Kelas 5 SD" oninput="updatePiagamPreview()" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-600 outline-none">
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border-8 border-slate-900 rounded-2xl p-6 sm:p-10 text-center shadow-lg">
+                    <div class="border-2 border-amber-500 rounded-xl p-5">
+                        <div class="font-arab text-2xl text-teal-800 font-bold mb-1">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-wide">PIAGAM PENCAPAIAN BELAJAR</h3>
+                        <p class="text-xs font-bold text-amber-700 mt-1">${bookInfo.title} • ${bookInfo.school}</p>
+                        <p class="text-xs text-slate-600 mb-4">${bookInfo.publisher}</p>
+
+                        <p class="text-sm text-slate-700">Diberikan dengan penuh rasa syukur kepada ananda:</p>
+                        <div id="preview-nama" class="font-display text-2xl sm:text-3xl font-bold text-teal-800 my-2 border-b-2 border-amber-500 inline-block px-6 pb-1">............................</div>
+                        <div id="preview-kelas" class="text-sm font-semibold text-slate-600 mb-3">Kelas: ..............</div>
+
+                        <p class="text-xs sm:text-sm text-slate-700 mb-2">Telah menyelesaikan pembelajaran Aqidah Dasar Jilid II (Bab 1–18)</p>
+                        <div class="inline-block bg-slate-900 text-amber-300 font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-4">
+                            ${quizSubmitted ? `Skor Kuis: ${quizScore}/100 • ${predikat}` : `Predikat: ${predikat}`}
+                        </div>
+
+                        <div class="mt-4 flex justify-around text-xs text-slate-700">
+                            <div>
+                                <p>Orang Tua / Wali</p>
+                                <div class="h-10"></div>
+                                <p class="font-bold">( .......................... )</p>
+                            </div>
+                            <div>
+                                <p>Guru Pembimbing</p>
+                                <div class="h-10"></div>
+                                <p class="font-bold">( .......................... )</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 text-center">
+                    <button onclick="printBook()" class="px-6 py-3 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-bold shadow-md">
+                        <i class="fa-solid fa-print mr-2"></i> Cetak Piagam & Buku (A4 Landscape)
+                    </button>
+                </div>
+            `;
+        }
+
+        function updatePiagamPreview() {
+            const nama = document.getElementById('input-santri-nama').value || "............................";
+            const kelas = document.getElementById('input-santri-kelas').value || "..............";
+            const pn = document.getElementById('preview-nama');
+            const pk = document.getElementById('preview-kelas');
+            if (pn) pn.innerText = nama;
+            if (pk) pk.innerText = "Kelas: " + kelas;
+            const printNama = document.getElementById('print-piagam-nama');
+            const printKelas = document.getElementById('print-piagam-kelas');
+            if (printNama) printNama.innerText = nama;
+            if (printKelas) printKelas.innerText = "Kelas / Kelompok: " + kelas;
+        }
+
+        /* =========================================================
+           RENDER VERSI CETAK (A4 LANDSCAPE, 2 KOLOM PADAT)
+           ========================================================= */
+        function buildBabPrintHTML(bab) {
+            return `
+                <article class="print-bab-box">
+                    <div class="print-bab-title">
+                        <span>BAB ${bab.num}: ${bab.title.toUpperCase()}</span>
+                        <span style="font-size:6.8pt;background:#0f172a;color:#fcd34d;padding:0.5px 5px;border-radius:99px;">Jilid II</span>
+                    </div>
+                    <p>${bab.ringkas}</p>
+                    ${bab.poin ? `<ul>${bab.poin.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}
+                    ${bab.tabel ? `
+                        <table class="print-mini-table">
+                            <thead><tr>${bab.tabel.head.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+                            <tbody>
+                                ${bab.tabel.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}
+                            </tbody>
+                        </table>
+                    ` : ''}
+                    <div class="print-dalil">
+                        <div class="font-arab text-right" style="font-size:11.5pt;color:#0f172a;font-weight:700;line-height:1.55;">${bab.arab}</div>
+                        <div style="font-size:7.4pt;font-style:italic;color:#92400e;">${bab.latin}</div>
+                        <div style="font-size:7.4pt;color:#334155;">"${bab.arti}"</div>
+                    </div>
+                    <div style="background:#f0fdfa;border:0.6pt solid #99f6e4;padding:2px 6px;border-radius:3px;font-size:7.6pt;color:#115e59;break-inside:avoid;">
+                        <strong>Refleksi:</strong> ${bab.refleksi}
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderPrintBook() {
+            const container = document.getElementById('print-pages-container');
+            let html = "";
+
+            // HALAMAN 1: COVER CANTIK
+            html += `
+                <div class="book-page cover-page flex items-center justify-center text-center p-12">
+                    <svg class="absolute inset-0 w-full h-full opacity-10 pointer-events-none" viewBox="0 0 800 500">
+                        <defs>
+                            <pattern id="geo2" width="80" height="80" patternUnits="userSpaceOnUse">
+                                <polygon points="40,0 80,40 40,80 0,40" fill="none" stroke="#fcd34d" stroke-width="1.2"/>
+                                <circle cx="40" cy="40" r="14" fill="none" stroke="#fcd34d" stroke-width="0.9"/>
+                            </pattern>
+                        </defs>
+                        <rect width="800" height="500" fill="url(#geo2)"/>
+                    </svg>
+                    <div class="cover-border"></div>
+                    <div class="cover-border-inner"></div>
+
+                    <div class="relative z-10 max-w-3xl">
+                        <div class="font-arab text-4xl text-amber-300 font-bold mb-3">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                        <div class="inline-block px-4 py-1 rounded-full bg-amber-400 text-slate-950 font-bold text-xs tracking-wider uppercase mb-4 shadow">
+                            Untuk SD Kelas 4, 5, dan 6
+                        </div>
+                        <h1 class="font-display text-5xl font-extrabold tracking-wide text-white drop-shadow mb-2">BUKU AQIDAH DASAR</h1>
+                        <h2 class="font-display text-2xl font-bold text-amber-300 mb-4">
+                            JILID II – MEMAHAMI KEIMANAN
+                        </h2>
+                        <p class="text-sm text-teal-100 leading-relaxed mb-8 px-8">
+                            Berdasarkan Al-Qur'an, Hadis, dan Pokok Aqidah Ahlussunnah wal Jama'ah<br>
+                            (Imam Abul Hasan al-Asy'ari, Imam Abu Mansur al-Maturidi, Imam Abu Ja'far ath-Thahawi,<br>
+                            dan Imam Abu Abdillah as-Sanusi / <em>Umm al-Barahin</em>)
+                        </p>
+                        <div class="border-t border-amber-300/60 pt-4 inline-block px-10">
+                            <div class="text-xs uppercase tracking-widest text-amber-200 mb-1">Diterbitkan Oleh:</div>
+                            <div class="font-display text-xl font-bold text-white">${bookInfo.publisher}</div>
+                            <div class="text-xs text-teal-200">${bookInfo.school} • ${bookInfo.location} • ${bookInfo.year}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // ALIRAN 2 KOLOM BERKELANJUTAN
+            const introHTML = `
+                <article class="print-bab-box">
+                    <div class="print-bab-title"><span>KATA PENGANTAR & PETUNJUK</span></div>
+                    <p>Segala puji bagi Allah SWT. <strong>Buku Aqidah Dasar Jilid II – Memahami Keimanan</strong> ini dirancang untuk siswa SD kelas 4–6 sebagai kelanjutan Jilid I. Materi memadukan dalil naqli, pengantar dalil aqli, Sifat 20 Allah (<em>Umm al-Barahin</em>), sifat Rasul, serta pendalaman rukun iman (<em>Al-'Aqidah Ath-Thahawiyah</em>).</p>
+                    <p><strong>Petunjuk:</strong> Pelajari setiap bab berurutan, hafalkan istilah penting melalui glosarium, dan kerjakan Evaluasi Akhir di bagian akhir buku ini.</p>
+                </article>
+                <article class="print-bab-box">
+                    <div class="print-bab-title"><span>DAFTAR ISI JILID II</span></div>
+                    <div style="font-size:7.8pt;line-height:1.35;">
+                        <strong>Bagian 1 (Bab 1–3):</strong> Ilmu Tauhid, Dalil Naqli & Aqli, Hukum Akal.<br>
+                        <strong>Bagian 2 (Bab 4–8):</strong> Sifat 20 Allah (Nafsiyah, Salbiyah, Ma'ani, Ma'nawiyah), Mustahil & Jaiz.<br>
+                        <strong>Bagian 3 (Bab 9–11):</strong> Nabi & Rasul, Sifat Wajib/Mustahil/Jaiz Rasul, Ulul Azmi.<br>
+                        <strong>Bagian 4 (Bab 12–15):</strong> Malaikat, Kitab, Hari Akhir, Qada & Qadar.<br>
+                        <strong>Bagian 5 (Bab 16–18):</strong> Syirik, Tawakal/Sabar/Syukur, Glosarium.<br>
+                        <strong>Bagian 6:</strong> Evaluasi Akhir Jilid II (20 Soal + Kunci) & Piagam Pencapaian.
+                    </div>
+                </article>
+            `;
+
+            let currentBagian = "";
+            const allBabHTML = babData.map(bab => {
+                let banner = "";
+                if (bab.bagian !== currentBagian) {
+                    currentBagian = bab.bagian;
+                    banner = `<div class="print-section-banner">${currentBagian.toUpperCase()}</div>`;
+                }
+                return banner + buildBabPrintHTML(bab);
+            }).join('');
+
+            const evalBanner = `<div class="print-section-banner">BAGIAN 6: EVALUASI AKHIR JILID II (20 SOAL PILIHAN GANDA)</div>`;
+            const soalHTML = quizQuestions.map((q, i) => `
+                <div class="print-soal-item">
+                    <strong>${i + 1}.</strong> ${q.q}<br>
+                    <span style="color:#475569;">a. ${q.opts[0]} &nbsp;|&nbsp; b. ${q.opts[1]} &nbsp;|&nbsp; c. ${q.opts[2]}</span>
+                </div>
+            `).join('');
+            const kunciHTML = `
+                <div class="print-kunci-box">
+                    <strong>Kunci Jawaban Evaluasi Akhir Jilid II:</strong>
+                    ${quizQuestions.map((q, i) => `${i + 1}-${String.fromCharCode(97 + q.ans)}`).join(' &nbsp;|&nbsp; ')}
+                    <br><strong>Panduan Nilai:</strong> Benar × 5 (Maks. 100). 90–100: <em>Mumtāz</em> | 75–85: <em>Jayyid Jiddan</em> | &lt;75: <em>Jayyid</em>.
+                </div>
+            `;
+
+            html += `
+                <div class="print-flow-sheet">
+                    ${introHTML}
+                    ${allBabHTML}
+                    ${evalBanner}
+                    ${soalHTML}
+                    ${kunciHTML}
+                    <div class="print-flow-footer-preview">
+                        <span>${bookInfo.title} | ${bookInfo.publisher}</span>
+                        <span>Tata letak 2 kolom mengalir — Nomor halaman otomatis aktif saat dicetak</span>
+                    </div>
+                </div>
+            `;
+
+            // HALAMAN TERAKHIR: PIAGAM PENCAPAIAN BELAJAR
+            html += `
+                <div class="book-page piagam-page">
+                    <div class="piagam-inner">
+                        <div>
+                            <div class="font-arab text-3xl text-teal-800 font-bold">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                            <h2 class="font-display text-4xl font-extrabold text-slate-900 mt-1">PIAGAM PENCAPAIAN BELAJAR</h2>
+                            <p class="text-sm font-bold text-amber-700 mt-1">${bookInfo.title} — ${bookInfo.school}</p>
+                            <p class="text-xs text-slate-600">${bookInfo.publisher} • ${bookInfo.location}</p>
+                        </div>
+                        <div>
+                            <p class="text-base text-slate-700">Dengan penuh rasa syukur kepada Allah SWT, piagam ini diberikan kepada ananda:</p>
+                            <div id="print-piagam-nama" class="font-display text-3xl font-bold text-teal-900 border-b-2 border-amber-500 inline-block px-12 pb-1 my-3">................................................</div>
+                            <div id="print-piagam-kelas" class="text-sm font-semibold text-slate-600 mb-3">Kelas / Kelompok: ........................</div>
+                            <p class="text-sm text-slate-700">yang telah berhasil menyelesaikan pembelajaran Aqidah Dasar Jilid II (Bab 1 sampai Bab 18) dengan predikat:</p>
+                            <div class="inline-block border-2 border-teal-700 text-teal-900 font-bold text-sm px-8 py-1 rounded-full mt-2">[ &nbsp; ........................ &nbsp; ]</div>
+                        </div>
+                        <div class="flex justify-around items-end text-sm text-slate-800 pb-2">
+                            <div>
+                                <p>Mengetahui,<br>Orang Tua / Wali</p>
+                                <div style="height:18mm;"></div>
+                                <p class="font-bold">( .............................. )</p>
+                            </div>
+                            <div class="text-xs text-teal-900 font-semibold italic max-w-xs">
+                                "Teruslah memperdalam ilmu tauhid, jaga keikhlasan hati, dan jadilah generasi muslim yang cerdas serta berakhlak mulia."
+                            </div>
+                            <div>
+                                <p>${bookInfo.location}, ............... ${bookInfo.year}<br>Guru Pembimbing</p>
+                                <div style="height:18mm;"></div>
+                                <p class="font-bold">( .............................. )</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        // Inisialisasi
+        window.onload = function() {
+            renderDigitalNav();
+            renderDigitalContent();
+            renderPrintBook();
+        };
+    </script>
+</body>
+</html>
